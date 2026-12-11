@@ -179,6 +179,57 @@ ul{padding:0;list-style:none}
   border:1px solid var(--line);border-radius:999px;padding:5px 12px;
 }
 
+/* ── short-form ── */
+.sf-grid{
+  display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);
+  gap:clamp(32px,6vw,92px);align-items:center;
+}
+.sf-figure{margin:0;width:100%;max-width:360px}
+.sf-frame{
+  position:relative;overflow:hidden;border:1px solid var(--line);border-radius:2px;
+  background:var(--ink);
+  box-shadow:0 34px 70px -48px rgba(20,19,15,.6);
+}
+.sf-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:var(--ink)}
+.sf-cap{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--line);
+  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-55);
+}
+.sf-sound{
+  display:inline-flex;align-items:center;gap:7px;flex:none;
+  background:none;border:0;border-bottom:1px solid var(--ink-40);border-radius:0;
+  padding:0 0 3px;cursor:pointer;
+  font-family:inherit;font-size:11px;letter-spacing:.05em;color:var(--ink-70);
+  transition:color .3s var(--ease),border-color .3s var(--ease);
+}
+.sf-sound:hover{color:var(--ink);border-color:var(--ink)}
+.sf-sound .dot{
+  width:5px;height:5px;border-radius:50%;background:var(--bronze);opacity:.3;
+  transition:opacity .3s var(--ease);
+}
+.sf-sound[aria-pressed="true"] .dot{opacity:1}
+.sf-body{max-width:31em}
+.sf-body .eyebrow{color:var(--bronze);margin-bottom:18px}
+.sf-body h3{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(1.55rem,2.8vw,2.25rem);line-height:1.36;letter-spacing:-0.02em;
+  margin-bottom:20px;
+}
+.sf-lead{
+  font-size:1rem;line-height:1.85;color:var(--ink);
+  padding-left:16px;border-left:2px solid var(--bronze);
+  margin-bottom:20px;
+}
+.sf-text{font-size:.94rem;line-height:1.9;color:var(--ink-70);margin-bottom:26px}
+.sf-meta{
+  display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,40px);
+  padding-block:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin-bottom:22px;
+}
+.sf-meta dt{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-55);margin-bottom:6px}
+.sf-meta dd{font-size:12.5px;color:var(--ink-70);letter-spacing:0}
+
 /* ── packages ── */
 .packages{background:var(--paper-2)}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,22px);align-items:stretch}
@@ -270,6 +321,9 @@ ul{padding:0;list-style:none}
   .hero-meta div{display:flex;gap:14px;align-items:baseline}
   .hero-meta dt{min-width:92px;margin:0}
   .footer-info{grid-template-columns:1fr;gap:18px}
+  .sf-grid{grid-template-columns:1fr;gap:34px}
+  .sf-figure{margin-inline:auto}
+  .sf-body{max-width:none}
   .note{margin-left:0}}
 @media (max-width:560px){
   .header-inner{height:62px}
@@ -301,6 +355,7 @@ ul{padding:0;list-style:none}
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#work">Work</a>
+      <a href="#shortform">Short-Form</a>
       <a href="#packages">Packages</a>
       <a href="#process">Process</a>
       <a class="btn btn-sm" href="#contact">견적 요청</a>
@@ -404,10 +459,49 @@ ul{padding:0;list-style:none}
     </div>
   </section>
 
-  <section id="packages" class="section packages">
+  <section id="shortform" class="section">
     <div class="wrap">
       <header class="section-head reveal">
         <p class="section-index">02</p>
+        <h2>Short-Form</h2>
+        <p class="section-desc">상세페이지의 문장을 10초로 압축했습니다. 소리 없이 넘기는 피드에서도 첫 문장이 먼저 남도록, 자막을 화면 안에 넣었습니다.</p>
+      </header>
+
+      <div class="sf-grid">
+        <figure class="sf-figure reveal">
+          <div class="sf-frame">
+            <video id="sf-video" src="assets/shortform-01-cafe.mp4" poster="assets/shortform-01-cafe-poster.webp"
+                   width="720" height="1280" controls playsinline preload="metadata" muted loop
+                   aria-label="카페 겨울 시즌 메뉴 숏폼 샘플 — 10초 세로 영상"></video>
+          </div>
+          <figcaption class="sf-cap">
+            <span>겨울 시즌 메뉴 · 카페 샘플</span>
+            <button class="sf-sound" type="button" data-sf-sound aria-pressed="false">
+              <span class="dot" aria-hidden="true"></span><span data-sf-sound-label>소리 켜기</span>
+            </button>
+          </figcaption>
+        </figure>
+
+        <div class="sf-body reveal d1">
+          <p class="eyebrow">9:16 Vertical</p>
+          <h3>무음으로 봐도,<br>3초 안에 읽히게</h3>
+          <p class="sf-lead">무음 시청에도 3초 안에 읽히는 자막 · 9:16 세로 숏폼 샘플 (가상 브랜드)</p>
+          <p class="sf-text">릴스와 쇼츠는 대부분 소리 없이 지나갑니다. 그래서 장면마다 문장 하나만 남기고, 9:16 화면 안에 직접 새겼습니다. 브랜드 이름을 몰라도 무엇을 파는 곳인지 남도록 만든 10초입니다.</p>
+          <dl class="sf-meta">
+            <div><dt>Length</dt><dd>10초</dd></div>
+            <div><dt>Ratio</dt><dd>720 × 1280 · 9:16</dd></div>
+            <div><dt>Built</dt><dd>자막 · 사운드 포함</dd></div>
+          </dl>
+          <ul class="work-tags"><li>숏폼 1편</li><li>자막 카피</li><li>세로 9:16</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages" class="section packages">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-index">03</p>
         <h2>Service Packages</h2>
         <p class="section-desc">따로 맡기면 톤이 어긋납니다. 한 사람이 한 번에 만들면 가게의 말투가 하나로 통일됩니다.</p>
       </header>
@@ -459,7 +553,7 @@ ul{padding:0;list-style:none}
   <section id="process" class="section">
     <div class="wrap">
       <header class="section-head reveal">
-        <p class="section-index">03</p>
+        <p class="section-index">04</p>
         <h2>Process</h2>
         <p class="section-desc">사장님이 준비할 것은 네 가지뿐입니다. 나머지는 제가 순서대로 가져갑니다.</p>
       </header>
@@ -545,6 +639,42 @@ ul{padding:0;list-style:none}
     });
   }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
   els.forEach(function (el) { io.observe(el); });
+})();
+
+(function () {
+  var v = document.getElementById('sf-video');
+  var toggle = document.querySelector('[data-sf-sound]');
+  if (!v || !toggle) return;
+  var label = toggle.querySelector('[data-sf-sound-label]');
+
+  function sync() {
+    var on = !v.muted;
+    toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (label) label.textContent = on ? '소리 끄기' : '소리 켜기';
+  }
+  sync();
+  v.addEventListener('volumechange', sync);
+
+  toggle.addEventListener('click', function () {
+    if (v.muted) {
+      v.muted = false;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    } else {
+      v.muted = true;
+    }
+  });
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+
+  var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) play(); else v.pause();
+    });
+  }, { threshold: 0.45 });
+  io.observe(v);
 })();
 </script>
 </body>
