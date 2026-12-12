@@ -26,7 +26,10 @@
 <meta name="twitter:image" content="https://raengbow.github.io/badalab/assets/og-cover.png">
 <meta name="twitter:image:alt" content="BADA LAB · 바다랩 — 동네 가게 콘텐츠 스튜디오">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314130F'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial' font-size='26' fill='%23FAF9F6' text-anchor='middle' letter-spacing='1'%3EBL%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,7 +93,9 @@ ul{padding:0;list-style:none}
   border-bottom:1px solid var(--line);
 }
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
-.brand{display:flex;align-items:baseline;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-text{display:flex;align-items:baseline;gap:12px}
+.brand-mark{display:block;flex:none;width:32px;height:32px}
 .brand-en{font-size:13px;font-weight:600;letter-spacing:.26em}
 .brand-ko{font-size:11px;letter-spacing:.1em;color:var(--ink-55)}
 .nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px)}
@@ -447,6 +452,7 @@ ul{padding:0;list-style:none}
 @media (max-width:560px){
   .header-inner{height:62px}
   .brand-ko{display:none}
+  .brand-mark{width:28px;height:28px}
   .hero{min-height:auto;padding-block:32px 48px}
   .hero-top{padding-bottom:36px}
   .hero-top .eyebrow:last-child{display:none}
@@ -577,8 +583,11 @@ ul{padding:0;list-style:none}
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="BADA LAB · 바다랩, 맨 위로">
-      <span class="brand-en">BADA LAB</span>
-      <span class="brand-ko">바다랩</span>
+      <img class="brand-mark" src="assets/logo-mark.png" srcset="assets/logo-mark.png 1x, assets/logo-mark-2x.png 2x" width="32" height="32" alt="">
+      <span class="brand-text">
+        <span class="brand-en">BADA LAB</span>
+        <span class="brand-ko">바다랩</span>
+      </span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#work">사례</a>
