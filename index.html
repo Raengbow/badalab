@@ -274,7 +274,7 @@ ul{padding:0;list-style:none}
 .sf-meta dd{font-size:12.5px;color:var(--ink-70);letter-spacing:0}
 
 /* ── packages ── */
-.packages{background:var(--paper-2)}
+.packages{background:var(--paper-2);padding-bottom:0}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
 .tier{
   display:flex;flex-direction:column;
@@ -298,7 +298,7 @@ ul{padding:0;list-style:none}
 .tier--featured .tier-price span{color:rgba(250,249,246,.6)}
 .tier-role{font-size:12px;line-height:1.7;color:var(--ink-55);min-height:2.8em;margin-bottom:18px}
 .tier--featured .tier-role{color:rgba(250,249,246,.62)}
-.tier-list{border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
+.tier-list{border-top:1px solid var(--line);padding-top:16px}
 .tier--featured .tier-list{border-color:rgba(250,249,246,.18)}
 .tier-list li{position:relative;padding-left:15px;font-size:12.8px;line-height:1.75;color:var(--ink-70);margin-bottom:7px}
 .tier-list li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1px;background:currentColor;opacity:.55}
@@ -311,6 +311,7 @@ ul{padding:0;list-style:none}
 .sub-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.2rem,1.9vw,1.5rem);letter-spacing:-0.01em}
 .sub-head p{font-size:12.5px;color:var(--ink-55)}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--ink)}
+.scroll-hint{display:none;margin-top:8px;font-size:11px;letter-spacing:.04em;color:var(--ink-55)}
 .compare{width:100%;min-width:660px;border-collapse:collapse;font-size:13px;text-align:left}
 .compare th,.compare td{padding:15px 16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}
 .compare thead th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-55);font-weight:500;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -424,7 +425,6 @@ ul{padding:0;list-style:none}
 /* ── responsive ── */
 @media (max-width:1020px){
   .tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tier--featured{order:-1}
   .steps{grid-template-columns:repeat(2,1fr)}
   .transparency,.studio{grid-template-columns:1fr}
   .approach{grid-template-columns:1fr;gap:22px}
@@ -442,6 +442,7 @@ ul{padding:0;list-style:none}
   .sf-grid{grid-template-columns:1fr;gap:34px}
   .sf-figure{margin-inline:auto}
   .sf-body{max-width:none}
+  .scroll-hint{display:block}
   .note{margin-left:0}}
 @media (max-width:560px){
   .header-inner{height:62px}
@@ -903,6 +904,7 @@ ul{padding:0;list-style:none}
           </tbody>
         </table>
       </div>
+      <p class="scroll-hint">표는 좌우로 넘겨 볼 수 있습니다.</p>
       <p class="compare-line reveal">계정 비밀번호는 받지 않습니다. 수정은 사장님 또는 사이트를 관리하는 분이 반영하고, 어디를 어떻게 바꾸는지 체크리스트로 드립니다.</p>
 
       <div class="sub-head reveal">
@@ -964,6 +966,7 @@ ul{padding:0;list-style:none}
           </tbody>
         </table>
       </div>
+      <p class="scroll-hint">표는 좌우로 넘겨 볼 수 있습니다.</p>
     </div>
 
     <div class="free-band" id="free">
